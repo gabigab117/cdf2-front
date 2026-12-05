@@ -157,12 +157,14 @@ async function deleteItem(): Promise<void> {
         v-slot="{ control }"
         label="Prix de départ"
         optional
-        help="Prix unitaire, en euros, du stock déjà là avant le premier achat avec prix."
+        help="Prix unitaire, en euros, du stock déjà là avant le premier achat avec prix : TTC, ou HT avec son taux."
         :errors="errors?.fields.initial_cost"
       >
-        <UiInput
+        <StockCostInput
           v-bind="control"
           v-model="fields.initialCost"
+          label="Prix de départ"
+          :decimals="4"
           inputmode="decimal"
         />
       </UiField>

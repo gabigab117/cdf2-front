@@ -25,7 +25,7 @@ const emit = defineEmits<{ cancel: [] }>()
 // The fields of a line the API may refuse, under its position.
 const LINE_FIELDS = ['item', 'cost']
 
-const COST_HELP = 'Le montant est celui de la ligne, TTC, comme sur le ticket ou la facture.'
+const COST_HELP = 'Le montant est celui de la ligne, comme sur le ticket ou la facture : TTC, ou HT avec son taux.'
 
 const { signedQuantity } = useQuantityFormat()
 
@@ -92,12 +92,12 @@ async function submit(): Promise<void> {
           v-slot="{ control }"
           :label="`Montant payé : ${row.name}`"
           hidden-label
-          class="w-32"
           :errors="lineErrors(row.index)"
         >
-          <UiInput
+          <StockCostInput
             v-bind="control"
             v-model="costs[row.index]"
+            :label="`Montant payé : ${row.name}`"
             inputmode="decimal"
             placeholder="Montant €"
             :required

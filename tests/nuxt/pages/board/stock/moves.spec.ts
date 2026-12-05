@@ -40,8 +40,9 @@ describe('the pages that move the stock', () => {
     it('records a purchase of two items, then goes back to the stock', async () => {
       /**
        * Given the stock of the mockup
-       * When a member records the shopping of the bar: 288 cans for 158,40 €,
-       * and 6 litres of juice whose cost waits, for the brocante
+       * When a member records the shopping of the bar: 288 cans for 132 €
+       * excluding VAT at 20 %, and 6 litres of juice whose cost waits, for
+       * the brocante
        * Then the entry is sent whole, its quantities and costs as the API
        * reads them
        */
@@ -50,13 +51,14 @@ describe('the pages that move the stock', () => {
       const sent = recordRequests()
 
       const view = await mountSuspended(OperationPage, { route: '/bureau/stock/entree-sortie' })
-      await vi.waitFor(() => expect(view.findAll('select').at(-1)!.findAll('option')).toHaveLength(5))
+      await vi.waitFor(() => expect(field(view, 'Article de la ligne 1').findAll('option')).toHaveLength(5))
       await vi.waitFor(() => expect(field(view, 'Événement').findAll('option')).toHaveLength(2))
       await field(view, 'Événement').setValue('12')
       await field(view, 'Libellé').setValue('Courses buvette')
       await field(view, 'Article de la ligne 1').setValue('1')
       await field(view, 'Quantité de la ligne 1').setValue('288')
-      await field(view, 'Montant payé de la ligne 1').setValue('158,40')
+      await view.get('select[aria-label="TVA : Montant payé de la ligne 1"]').setValue('standard')
+      await field(view, 'Montant payé de la ligne 1').setValue('132')
       await button(view, 'Ajouter un article')!.trigger('click')
       await field(view, 'Article de la ligne 2').setValue('3')
       await field(view, 'Quantité de la ligne 2').setValue('6,5')

@@ -74,7 +74,7 @@ describe('the stock of an expense', () => {
     expect(card.text()).toContain('Aucun achat du stock n’est rattaché à cette dépense.')
     await button(card, 'Mettre en stock')!.trigger('click')
     expect(card.text()).toContain('Les quantités entrent dans le stock aujourd’hui. Si ces articles y sont déjà, choisissez « Achat déjà saisi ».')
-    expect(card.text()).toContain('Le montant est celui de la ligne, TTC, comme sur le ticket.')
+    expect(card.text()).toContain('Le montant est celui de la ligne, comme sur le ticket : TTC, ou HT avec son taux.')
     expect(card.text()).not.toContain('Laissé vide')
     expect(field(card, 'Montant payé de la ligne 1').attributes('required')).toBeDefined()
     await vi.waitFor(() => expect(card.findAll('option').map(option => option.text())).toContain('Canettes de soda 33 cl'))
@@ -188,7 +188,7 @@ describe('the stock of an expense', () => {
 
     await button(card, 'Corriger les prix')!.trigger('click')
     await vi.waitFor(() => expect(card.find('form').exists()).toBe(true))
-    expect(card.find('select').exists()).toBe(false)
+    expect(card.find('select[required]').exists()).toBe(false)
     await field(card, 'Montant payé : Bouteilles d’eau 50 cl').setValue('42')
     expect(button(card, 'Enregistrer les prix')).toBeDefined()
     await card.get('form').trigger('submit')

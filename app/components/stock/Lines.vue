@@ -42,7 +42,7 @@ function lineHint(line: LineFields): string | undefined {
   return line.item === '' ? undefined : hint?.(line.item)
 }
 
-const COST_HELP = 'Le montant est celui de la ligne, TTC, comme sur le ticket.'
+const COST_HELP = 'Le montant est celui de la ligne, comme sur le ticket : TTC, ou HT avec son taux.'
 
 const costsHelp = computed(() => (costsRequired ? COST_HELP : `${COST_HELP} Laissé vide, il reste à compléter.`))
 </script>
@@ -73,7 +73,7 @@ const costsHelp = computed(() => (costsRequired ? COST_HELP : `${COST_HELP} Lais
           required
         />
       </UiField>
-      <div class="flex items-start gap-2">
+      <div class="flex flex-wrap items-start gap-2">
         <UiField
           v-slot="{ control }"
           :label="`Quantité de la ligne ${index + 1}`"
@@ -94,12 +94,12 @@ const costsHelp = computed(() => (costsRequired ? COST_HELP : `${COST_HELP} Lais
           v-slot="{ control }"
           :label="`Montant payé de la ligne ${index + 1}`"
           hidden-label
-          class="w-32"
           :errors="lineErrors(index, 'cost')"
         >
-          <UiInput
+          <StockCostInput
             v-bind="control"
             v-model="line.cost"
+            :label="`Montant payé de la ligne ${index + 1}`"
             inputmode="decimal"
             placeholder="Montant €"
             :required="costsRequired"
